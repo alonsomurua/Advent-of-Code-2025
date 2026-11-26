@@ -24,37 +24,50 @@ console.debug(dsArrayTest);
 //Loop banks
 const highestJoltageFinder = () => {
   //debugger;
-  dsArrayTest.forEach((row) => {
+  dsArray.forEach((row) => {
     console.debug("Row: " + row);
-    let firstBattery = { firstBattery: 0, indexFirstBattery: -1 };
+    let firstBattery = {
+      firstBattery: 0,
+      indexFirstBattery: -1,
+    };
     let secondBattery = 0;
-    //Loop each battery
+
+    //Loop to obtain first number
     row.split("").forEach((rowChar, index) => {
-      if (
-        Number(rowChar) > firstBattery.firstBattery &&
-        index < firstBattery.indexFirstBattery
-      ) {
-        firstBattery = Number(rowChar);
+      //Check de que se populó el primer número para no considerar el último index
+
+      if (Number(rowChar) > firstBattery.firstBattery) {
+        //do not allow last index too become first number
+        if (index == row.length - 1) {
+          // console.debug("index: " + index);
+          // console.debug("length of row: " + row.length);
+
+          return;
+        } else {
+          firstBattery.firstBattery = Number(rowChar);
+          firstBattery.indexFirstBattery = index;
+        }
+      }
+    });
+    console.debug("Final first number: " + firstBattery.firstBattery);
+    //Loop for second character
+    row.split("").forEach((rowChar, index) => {
+      if (index <= firstBattery.indexFirstBattery) {
+        return;
       } else {
         if (Number(rowChar) > secondBattery) {
           secondBattery = Number(rowChar);
         }
       }
     });
-    console.debug("First battery: " + firstBattery);
-    console.debug("Second battery: " + secondBattery);
-    highestJoltage += Number(
-      firstBattery.toString() + secondBattery.toString(),
-    );
-    console.debug(
-      "Whats being added: " +
-        Number(firstBattery.toString() + secondBattery.toString()),
-    );
-    firstBattery = 0;
-    secondBattery = 0;
-  });
 
-  console.debug(highestJoltage);
+    console.debug("Final second number: " + secondBattery);
+    console.debug(String(firstBattery.firstBattery) + String(secondBattery));
+    highestJoltage += Number(
+      String(firstBattery.firstBattery) + String(secondBattery),
+    );
+  });
+  console.debug("Final Joltage: " + highestJoltage);
 };
 
 highestJoltageFinder();
